@@ -14,6 +14,7 @@ const Register = () => {
     const [formData, setFormData] = useState({})
     const [errors, setErrors] = useState({})
     const [isModalOpen, setIsModalOpen] = useState(false)
+    const [file, setFile] = useState(null)
     
     const handleChange = (e) => {
         const {name, value} = e.target;
@@ -78,6 +79,7 @@ const Register = () => {
                             Cadastre-se!
                         </h1>
                         <div className="flex flex-col w-3/4" >
+                        <input type="file" onChange={(e) => setFile(e.target.files[0])} ></input>
                         <label >
                             Nome de usuário
                         </label>

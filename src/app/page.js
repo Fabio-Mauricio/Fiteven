@@ -1,5 +1,6 @@
 import { Card } from "./components/Card";
 import { List } from "./components/List";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -13,7 +14,7 @@ export default function Home() {
       </h1>
       <p>Com nosso app todos os dados para uma melhor monitoração de evolução corporal e da saúde fica disponível para você! Além de poder ter acompanhamento de seu profissional pessoal</p>
       <div className="mt-3 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-7 text-neutral-100">
-        <button className="bg-fitness p-2 shadow-lg shadow-emerald-500/40 rounded-md hover:bg-emerald-500" >Experimentar grátis</button>
+        <Link href={'/dashboard'} ><button className="bg-fitness p-2 shadow-lg shadow-emerald-500/40 rounded-md hover:bg-emerald-500" >Experimentar grátis</button></Link>
         <button style={{backgroundColor: '#191b1aff'}} className=" p-2 shadow-lg shadow-gray-900/40 rounded-md hover:bg-gray-500" >Conhecer mais o projeto</button>
       </div>
       </div>
@@ -36,7 +37,7 @@ export default function Home() {
    <div className="text-white p-5 bg-gray-900 flex flex-col gap-3 items-center mt-7" >
       <h1 className="text-3xl font-bold" >Um sistema que ajudará você no dia a dia </h1>
       <p>O fitness lhe dará as principais ferramentas para o acompanhamento de suas dietas e progreção física, com funcionalidades eficazes.</p>
-      <div className="flex flex-wrap gap-4" >
+      <div className="flex flex-wrap gap-4 md:justify-center" >
         <Card
       title={'Acompanhamento documentado'}
       />

@@ -7,6 +7,7 @@ import LoginConfirmationModal from "../components/ui/LoginConfirmationModal";
 import { FcGoogle } from "react-icons/fc";
 import axios from "axios";
 import { useSession, signIn, signOut } from "next-auth/react";
+import { NextResponse } from "next/server";
 
 const Login = () => {
     const router = useRouter()
@@ -34,22 +35,24 @@ const Login = () => {
         setErrors(newErrors)
 
         if (Object.keys(newErrors).length === 0) {
-      await axios.post('/api/auth/google', formData)
-      .then(response => {
-        console.log(`Resposta da API ${response}`)
+      const response = await axios.post('/api/login/', {
+          method: "POST",
+    headers: { "Content-Type": "application/json" },
+    email: formData.email,
+    password: formData.password
       })
-      .catch(error => {
-        console.error(`Erro ao enviar ${error}`)
-      })
+
+      const data = await response
+      console.log('Resposta da API: ', data.data)
       setIsModalOpen(true)
-      setFormData({ name: "", email: "", password: "", confirmPassword: "" });
+      setFormData({ email: "", password: "" });
     }
     }
 
         const handleClose = () => {
         setIsModalOpen(false)
 
-        router.push('/login')
+        router.push('/')
     }
 
 

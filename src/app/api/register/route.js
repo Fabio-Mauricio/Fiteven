@@ -9,7 +9,7 @@ prisma = global.prisma
 
 export async function POST(req) {
     try {
-        const {name, email, password} = await req.json()
+        const {name, email, password, imageUrl} = await req.json()
 
         const existingUser = await prisma.user.findUnique({where: {email}})
         if (existingUser) {
@@ -19,7 +19,7 @@ export async function POST(req) {
         const hashedPassword = await bcrypt.hash(password, 10)
 
         const user = await prisma.user.create({
-            data: {name, email, password: hashedPassword}
+            data: {name, email, password: hashedPassword, imageUrl}
         })
 
         return new Response(JSON.stringify({message: 'Usuário cadastrado com sucesso!', user}), {status: 201})

@@ -7,7 +7,7 @@ import { ThemeProvider } from "../context/ThemeContext";
 
 export default function LayoutClient({ children }) {
   const pathname = usePathname();
-  const hideNavbarFooter = ["/login", "/register", "/dashboard"].includes(pathname);
+  const hideNavbarFooter = ["/login", "/register", "/dashboard", "/seek-experts", "/profile-expert"].includes(pathname);
 
   return (
     <ThemeProvider>

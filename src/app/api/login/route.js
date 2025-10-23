@@ -23,7 +23,7 @@ export async function POST(req) {
         const {email, password} = await req.json()
 
         const user = await prisma.user.findUnique({where: {email},
-        select: {id: true, email: true, name: true, password: true}})
+        select: {id: true, email: true, name: true, password: true, imageUrl: true}})
         if (!user) {
             return new Response(JSON.stringify({ error: "Usuário inexistente" }), { status: 401 });
         }
@@ -33,11 +33,11 @@ export async function POST(req) {
             return new Response(JSON.stringify({error: "Senha inválida"}), {status: 401})
         }
 
-        console.log(user)
         const token = jwt.sign(
             { userId: user.id,
               email: user.email, 
-              name: user.name},
+              name: user.name,
+              imageUrl: user.imageUrl},
             process.env.NEXTAUTH_SECRET,
             {expiresIn: '1d'}
         )

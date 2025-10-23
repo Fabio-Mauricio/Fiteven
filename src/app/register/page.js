@@ -1,5 +1,5 @@
 "use client";
-import React, {useState, useEffect} from "react"
+import React, {useState, useEffect, useRef} from "react"
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Input } from "../components/ui/Input";
@@ -7,6 +7,7 @@ import LoginConfirmationModal from "../components/ui/LoginConfirmationModal";
 import { FcGoogle } from "react-icons/fc";
 import axios from "axios";
 import { useSession, signIn, signOut } from "next-auth/react";
+import './style.css';
 
 const Register = () => {
     const router = useRouter()
@@ -14,41 +15,99 @@ const Register = () => {
     const [formData, setFormData] = useState({})
     const [errors, setErrors] = useState({})
     const [isModalOpen, setIsModalOpen] = useState(false)
-    const [file, setFile] = useState(null)
+    const [preview, setPreview] = useState(null)
+    const fileInput = useRef(null)
     
-    const handleChange = (e) => {
+    useEffect(() => {
+        return () => {
+            if (preview) {
+                URL.revokeObjectURL(preview);
+            }
+        };
+    }, [preview]); 
+     const handleChange = (e) => {
+
         const {name, value} = e.target;
+
         setFormData((prev) => ({
-            ...prev,
-            [name]: value
+
+        ...prev,
+
+        [name]: value
+
         }))
+     }
+
+     useEffect(() => {
+  return () => {
+    if (preview) {
+      URL.revokeObjectURL(preview);
     }
+  };
+}, [preview]);
 
-        const handleSubmit = async (e) => {
-        e.preventDefault();
+    const handleChangeFile = (e) => {
+        console.log('conteúdo preview: ', preview)
+        const file = e.target.files[0];
 
-        const newErrors = {}
+        if (file) {
+            const url = URL.createObjectURL(file);
+            setPreview(url);
 
-         if (!formData.name) newErrors.name = "Campo nome não pode estar vazio!";
-        if (!formData.email) newErrors.email = "Digite um email válido!";
-        if (!formData.password) newErrors.password = "Campo senha não pode estar vazio!";
-        if (formData.password !== formData.confirmPassword)
-            newErrors.confirmPassword = "As senhas não coincidem";
+            setFormData((prev) => ({
+                ...prev,
+                file 
+            }));
+        } else {
+            setPreview(null);
+            setFormData((prev) => {
+                const copy = { ...prev };
+                delete copy.file;
+                return copy;
+            });
+        }
+    };
 
-        setErrors(newErrors)
+    const handleSubmit = async (e) => {
+  e.preventDefault();
 
-        if (Object.keys(newErrors).length === 0) {
-      await axios.post('/api/register/', formData)
-      .then(response => {
-        console.log(`Resposta da API ${response}`)
-      })
-      .catch(error => {
-        console.error(`Erro ao enviar ${error}`)
-      })
-      setIsModalOpen(true)
-      setFormData({ name: "", email: "", password: "", confirmPassword: "" });
-    }
-    }
+  const newErrors = {};
+  if (!formData.name) newErrors.name = "Campo nome não pode estar vazio!";
+  if (!formData.email) newErrors.email = "Digite um email válido!";
+  if (!formData.password) newErrors.password = "Campo senha não pode estar vazio!";
+  if (formData.password !== formData.confirmPassword)
+      newErrors.confirmPassword = "As senhas não coincidem";
+
+  setErrors(newErrors);
+  if (Object.keys(newErrors).length > 0) return;
+
+  try {
+  
+    const fileData = new FormData();
+    fileData.append("file", formData.file);
+
+    const uploadRes = await axios.post("/api/upload", fileData);
+    const imageUrl = uploadRes.data.imageUrl;
+
+    const userData = {
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
+      imageUrl,
+    };
+
+    const response = await axios.post("/api/register", userData);
+    console.log("Resposta da API:", response.data);
+
+    setIsModalOpen(true);
+    setFormData({ name: "", email: "", password: "", confirmPassword: "", file: null });
+    setPreview(null);
+
+  } catch (error) {
+    console.error("Erro no cadastro:", error);
+  }
+};
+
 
         const handleClose = () => {
         setIsModalOpen(false)
@@ -61,7 +120,7 @@ const Register = () => {
     }
 
     return (
-        <div className=" w-screen h-screen flex items-center p-10 md:p-30" >     
+        <div className=" w-screen h-screen flex items-center p-10 md:p-30" >
                 <div className="hidden lg:flex flex-col text-4xl w-2/4 font-bold" > 
                     <h1>Faça seu cadastro <br></br> e <span className="text-emerald-500">acelere</span> suas reuniões</h1>
                     <img className="w-lg" src="images/Gym-rafiki.svg" ></img>
@@ -79,7 +138,20 @@ const Register = () => {
                             Cadastre-se!
                         </h1>
                         <div className="flex flex-col w-3/4" >
-                        <input type="file" onChange={(e) => setFile(e.target.files[0])} ></input>
+                    <div className="upload-container">
+                    <input type="file" id="fileInput" accept="image/*" hidden ref={fileInput} onChange={handleChangeFile} />
+                    <label htmlFor="fileInput" className="upload-label" onClick={() => fileInput.current.click()}>Escolher imagem</label>
+          
+                             {preview && (
+                            <img
+                            src={preview}
+                            alt="Preview"
+                            className="w-48 h-48 rounded-xl object-cover shadow-lg"
+                            />
+                        )}
+                    
+                    </div>
+
                         <label >
                             Nome de usuário
                         </label>
@@ -162,5 +234,6 @@ const Register = () => {
         </div>
     )
 }
+
 
 export default Register

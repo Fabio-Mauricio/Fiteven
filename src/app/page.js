@@ -14,8 +14,7 @@ export default function Home() {
       </h1>
       <p>Com nosso app todos os dados para uma melhor monitoração de evolução corporal e da saúde fica disponível para você! Além de poder ter acompanhamento de seu profissional pessoal</p>
       <div className="mt-3 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-7 text-neutral-100">
-        <Link href={'/dashboard'} ><button className="bg-fitness p-2 shadow-lg shadow-emerald-500/40 rounded-md hover:bg-emerald-500" >Experimentar grátis</button></Link>
-        <button style={{backgroundColor: '#191b1aff'}} className=" p-2 shadow-lg shadow-gray-900/40 rounded-md hover:bg-gray-500" >Conhecer mais o projeto</button>
+        <Link href={'/seek-experts'} ><button className="bg-fitness p-2 shadow-lg shadow-emerald-500/40 rounded-md hover:bg-emerald-500" >Buscar por Profissionais</button></Link>
       </div>
       </div>
       
@@ -27,8 +26,7 @@ export default function Home() {
         Feito para quem busca evolução!
       </h1>
       <p>Com nosso app todos os dados para uma melhor monitoração de evolução corporal e da saúde fica disponível para você! Além de poder ter acompanhamento de seu profissional pessoal</p>
-      <div className="mt-3 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-7">
-        <button className="bg-fitness p-2 shadow-lg shadow-emerald-500/40 rounded-md hover:bg-emerald-500 text-neutral-100" >Veja como adquirir o Fitness</button>  
+      <div className="mt-3 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-7"> 
       </div>
       </div>
      </div>
@@ -41,9 +39,7 @@ export default function Home() {
         <Card
       title={'Acompanhamento documentado'}
       />
-      <Card
-      title={'Suporte com IA'}
-      />
+
       <Card
       title={'Comunicação em tempo real com seu profissional'}
       />

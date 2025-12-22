@@ -1,6 +1,0 @@
-modo escuro e claro
-login e cadastro
-Área de contato com os profissionais
-Chat
-Videochamada 
-Dashboard para acompanhamento de resultados

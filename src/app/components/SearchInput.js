@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 
-export default function SearchInput() {
+export default function SearchInput({onChange, search, handleSelect, category}) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -11,13 +11,22 @@ export default function SearchInput() {
         setIsOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
+  const categories = {
+  1: "Nutricionista",
+  2: "Personal Trainer",
+  3: "Fisioterapeuta",
+  4: "Preparador físico",
+  5: "Psicólogo esportivo",
+  6: "Médico esportivo"
+}
+
+
   return (
-    <form className="mx-auto w-full">
-      <div className="flex" ref={dropdownRef}>
+      <div className="flex w-full" ref={dropdownRef}>
         <label
           htmlFor="location-search"
           className="mb-5 text-sm font-medium text-gray-900 sr-only dark:text-white"
@@ -30,7 +39,7 @@ export default function SearchInput() {
           type="button"
           className="shrink-0 z-10 inline-flex items-center py-2.5 px-4 text-sm font-medium text-center text-gray-500 bg-gray-100 border border-gray-300 rounded-s-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white dark:border-gray-600"
         >
-          Personal Trainer
+          {categories[category] || "Selecione"}
           <svg
             className="w-2.5 h-2.5 ms-2.5"
             aria-hidden="true"
@@ -58,6 +67,7 @@ export default function SearchInput() {
                 <button
                   type="button"
                   className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                  onClick={() => handleSelect(1)}
                 >
                   Nutricionista
                 </button>
@@ -66,6 +76,7 @@ export default function SearchInput() {
                 <button
                   type="button"
                   className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                   onClick={() => handleSelect(2)}
                 >
                   Personal Trainer
                 </button>
@@ -74,6 +85,7 @@ export default function SearchInput() {
                 <button
                   type="button"
                   className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                   onClick={() => handleSelect(3)}
                 >
                   Fisioterapeuta 
                 </button>
@@ -82,6 +94,7 @@ export default function SearchInput() {
                 <button
                   type="button"
                   className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                  onClick={() => handleSelect(4)}
                 >
                   Preparador físico 
                 </button>
@@ -90,6 +103,7 @@ export default function SearchInput() {
                 <button
                   type="button"
                   className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                   onClick={() => handleSelect(5)}
                 >
                   Psicólogo esportivo 
                 </button>
@@ -98,6 +112,7 @@ export default function SearchInput() {
                 <button
                   type="button"
                   className="inline-flex w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                   onClick={() => handleSelect(6)}
                 >
                   Médico esportivo 
                 </button>
@@ -113,6 +128,9 @@ export default function SearchInput() {
             className="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-e-lg border border-gray-300 focus:outline-none focus:ring-0 focus:border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
             placeholder="Buscar especialistas..."
             required
+            onChange={onChange}
+            value={search}
+            name="search"
           />
           <button
             type="submit"
@@ -137,6 +155,5 @@ export default function SearchInput() {
           </button>
         </div>
       </div>
-    </form>
   );
 }

@@ -1,135 +1,52 @@
-export default function SearchResults(){
+import Link from "next/link"
+
+export default function SearchResults({ status, data, category }) {
     return (
-        <div className="w-full" >   
-            <h1 className="text-3xl font-bold text-center mb-2 " >Personal Trainer</h1>
-            <hr></hr>
-            <div className="flex flex-col md:flex-row mt-9 md:gap-40" > 
-                <form className=" sticky fixed top-5 left-5 w-full md:w-1/5 flex flex-col gap-5 p-5 bg-fitness/80 backdrop-blur-md shadow-2xl rounded-xl font-bold transition-transform duration-500 transform translate-y-0 h-fit" >
-                    <h1 className="text-4xl uppercase font-bold text-center mb-2">Filtro</h1>
-                    <h1>Valor por hora:</h1>
-                    <div className="flex gap-5" >
-                        <input
-                        className="border-1 bg-fitness/60 rounded-lg w-20 p-1"
-                        placeholder="Min:"
-                        />
-                        <input
-                        className="border-1 bg-fitness/60 rounded-lg w-20 p-1"
-                        placeholder="Max:"
-                        />
-                    </div>
-                 
-                        <label htmlFor="local" > Localidade</label>
-                        <input
-                        className="border-1 bg-fitness/60 rounded-lg p-1"
-                        placeholder="Localidade"
-                        name="local"
-                        />
-                        <label htmlFor="distancia" > Distância</label>
-                        <input
-                        className="border-1 bg-fitness/60 rounded-lg p-1"
-                        placeholder="Distância de Mim"
-                        name="distancia"
-                        />
-             
-                </form>
-            <div className="flex flex-wrap gap-20" >
-                    <div className="flex flex-col shadow-xl w-full md:w-102 h-auto justify-center items-center gap-5 p-2 relative flex flex-col my-6 
-            shadow-3xl
-            rounded-xl          
-            p-6
-            backdrop-blur-md     
-            border-3 border-white/20
-            mt-4
-            md:mt-1" >
-                    <img className="w-80 rounded-lg " src="images/pacholok.jpeg"  />
-                    <p className="mr-auto text-xl font-bold " >Pacholok</p>
-                    <p>Avaliações: 5.0 (5.0/5.0)</p>
-                    <p>Anos de carreira como fisiculturista, fiz o Ramon Dino levar o Mr. Olympia para o Brasil.</p>
-                    <div className="flex gap-5 mr-auto flex-wrap " >
-                        <p className="bg-emerald-400 rounded-full p-2" >Personal</p>
-                        <p className="bg-emerald-400 rounded-full p-2" >Preparador físico</p>
-                        
-                    </div>
-                    <button className="bg-fitness p-3 rounded-lg w-3/5" > Ver Perfil </button>
+        <div className={`w-full flex flex-col ${status}`} >
+            <div className="flex flex-col md:flex-col  mt-10 md:gap-40 p-5" >
+          
+                <div className="flex items-center justify-center flex-wrap gap-20" >
+                    {data && data.length > 0 ? (   
+                          data.map((exp) => {
+                            const ratings = exp.ratings || []
+
+                            const media = 
+                            ratings.length > 0
+                            ? ratings.reduce((soma, r) => soma + r.rating, 0) / ratings.length
+                            : null
+                            return (
+                            <div key={exp.id} className="flex flex-col gap-4 items-center">
+                                <img className="w-80 bg-slate-400/30 rounded-lg flex flex-col items-center"
+                                    src={
+                                        exp.imageUrl && exp.imageUrl.trim() !== "" && exp.imageUrl !== "null" && exp.imageUrl !== "undefined" && exp.imageUrl !== "/uploads/undefined"
+                                            ? (exp.imageUrl.startsWith("/uploads/")
+                                                ? exp.imageUrl
+                                                : `/uploads/${exp.imageUrl}`)
+                                            : "/images/default.jpg"
+                                    }
+                                    alt={exp.name || "Especialista"}
+                                />
+                                <p className="mr-auto text-xl font-bold " >{exp.name}</p>
+                                <p>Avaliações: {media ? media.toFixed(1)+"/5" : "Sem avaliações"}</p>
+                                <div className="flex gap-5 mr-auto flex-wrap " >
+                                    {exp.specialities.map((spec) => (
+                                        <p key={spec.id} className="bg-emerald-400 rounded-full p-2" >{spec.name}</p>
+                                    ))}
+                                </div>
+                                <Link href={{ pathname: 'profile-expert', query: { id: exp.id, fromLink: "true" } }} className="bg-fitness flex items-center justify-center text-center p-3 rounded-lg w-3/5" > Ver Perfil </Link>
+                            </div>
+                            )
+})
+                    ) : (
+                       
+                       <div className="flex flex-col justify-center items-center font-bold text-lg p-5 w-full" >
+                            <h1>Não encontramos um profissional com o nome e especialidade pesquisados</h1>
+                            <img src="images/question.svg" className="w-60" alt="Resultados não encontrados" />
+                        </div>
+                    )}
+                    
+
                 </div>
-                <div className="flex flex-col shadow-xl w-full md:w-102 h-auto justify-center items-center gap-5 p-2 relative flex flex-col my-6 
-            shadow-3xl
-            rounded-xl          
-            p-6
-            backdrop-blur-md     
-            border-3 border-white/20
-            mt-4
-            md:mt-1" >
-                    <img className="w-80 rounded-lg " src="images/pacholok.jpeg"  />
-                    <p className="mr-auto text-xl font-bold " >Pacholok</p>
-                    <p>Avaliações: 5.0 (5.0/5.0)</p>
-                    <p>Anos de carreira como fisiculturista, fiz o Ramon Dino levar o Mr. Olympia para o Brasil.</p>
-                    <div className="flex gap-5 mr-auto flex-wrap " >
-                        <p className="bg-emerald-400 rounded-full p-2" >Personal</p>
-                        <p className="bg-emerald-400 rounded-full p-2" >Preparador físico</p>
-                        
-                    </div>
-                    <button className="bg-fitness p-3 rounded-lg w-3/5" > Ver Perfil </button>
-                </div>
-                <div className="flex flex-col shadow-xl w-full md:w-102 h-auto justify-center items-center gap-5 p-2 relative flex flex-col my-6 
-            shadow-3xl
-            rounded-xl          
-            p-6
-            backdrop-blur-md     
-            border-3 border-white/20
-            mt-4
-            md:mt-1" >
-                    <img className="w-80 rounded-lg " src="images/pacholok.jpeg"  />
-                    <p className="mr-auto text-xl font-bold " >Pacholok</p>
-                    <p>Avaliações: 5.0 (5.0/5.0)</p>
-                    <p>Anos de carreira como fisiculturista, fiz o Ramon Dino levar o Mr. Olympia para o Brasil.</p>
-                    <div className="flex gap-5 mr-auto flex-wrap " >
-                        <p className="bg-emerald-400 rounded-full p-2" >Personal</p>
-                        <p className="bg-emerald-400 rounded-full p-2" >Preparador físico</p>
-                        
-                    </div>
-                    <button className="bg-fitness p-3 rounded-lg w-3/5" > Ver Perfil </button>
-                </div>
-                  <div className="flex flex-col shadow-xl w-full md:w-102 h-auto justify-center items-center gap-5 p-2 relative flex flex-col my-6 
-            shadow-3xl
-            rounded-xl          
-            p-6
-            backdrop-blur-md     
-            border-3 border-white/20
-            mt-4
-            md:mt-1" >
-                    <img className="w-80 rounded-lg " src="images/pacholok.jpeg"  />
-                    <p className="mr-auto text-xl font-bold " >Pacholok</p>
-                    <p>Avaliações: 5.0 (5.0/5.0)</p>
-                    <p>Anos de carreira como fisiculturista, fiz o Ramon Dino levar o Mr. Olympia para o Brasil.</p>
-                    <div className="flex gap-5 mr-auto flex-wrap " >
-                        <p className="bg-emerald-400 rounded-full p-2" >Personal</p>
-                        <p className="bg-emerald-400 rounded-full p-2" >Preparador físico</p>
-                        
-                    </div>
-                    <button className="bg-fitness p-3 rounded-lg w-3/5" > Ver Perfil </button>
-                </div>
-                  <div className="flex flex-col shadow-xl w-full md:w-102 h-auto justify-center items-center gap-5 p-2 relative flex flex-col my-6 
-            shadow-3xl
-            rounded-xl          
-            p-6
-            backdrop-blur-md     
-            border-3 border-white/20
-            mt-4
-            md:mt-1" >
-                    <img className="w-80 rounded-lg " src="images/pacholok.jpeg"  />
-                    <p className="mr-auto text-xl font-bold " >Pacholok</p>
-                    <p>Avaliações: 5.0 (5.0/5.0)</p>
-                    <p>Anos de carreira como fisiculturista, fiz o Ramon Dino levar o Mr. Olympia para o Brasil.</p>
-                    <div className="flex gap-5 mr-auto flex-wrap " >
-                        <p className="bg-emerald-400 rounded-full p-2" >Personal</p>
-                        <p className="bg-emerald-400 rounded-full p-2" >Preparador físico</p>
-                        
-                    </div>
-                    <button className="bg-fitness p-3 rounded-lg w-3/5" > Ver Perfil </button>
-                </div>  
-            </div>
-            
             </div>
         </div>
     )

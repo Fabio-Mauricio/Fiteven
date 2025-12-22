@@ -14,5 +14,97 @@ model User {
   email     String   @unique
   password  String
   createdAt DateTime @default(now())
-  imageUrl String?
+  imageUrl  String?
+
+  chats    ChatParticipant[]
+}
+
+model Expert {
+  id              Int      @id @default(autoincrement())
+  name            String
+  email           String   @unique
+  password        String
+  phone           String   @db.VarChar(20)
+  category        String?
+  desc            String?
+  city            String
+  state           String
+  zipCode         String   @db.VarChar(10)
+  descExperiences String?
+  clients         String?
+  createdAt       DateTime @default(now())
+  imageUrl        String?
+  averageRating   String?
+
+  ratings     Rating[]
+  experiences Experiences[]
+  chats       ChatParticipant[]
+
+  specialities Speciality[]
+}
+
+model Rating {
+  id        Int      @id @default(autoincrement())
+  value     Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  expertId Int
+  expert   Expert @relation(fields: [expertId], references: [id])
+}
+
+model Experiences {
+  id                    Int      @id @default(autoincrement())
+  category              String?
+  experienceDescription String?
+  createdAt             DateTime @default(now())
+
+  expertId Int
+  expert   Expert @relation(fields: [expertId], references: [id])
+}
+
+model Chat {
+  id           Int               @id @default(autoincrement())
+  createdAt    DateTime          @default(now())
+  participants ChatParticipant[]
+  messages     Message[]
+}
+
+model ChatParticipant {
+  id       Int  @id @default(autoincrement())
+  chatId   Int
+  userId   Int?
+  expertId Int?
+
+  chat   Chat    @relation(fields: [chatId], references: [id])
+  user   User?   @relation(fields: [userId], references: [id])
+  expert Expert? @relation(fields: [expertId], references: [id])
+
+  sentMessages     Message[] @relation("MessagesFromParticipant")
+  receivedMessages Message[] @relation("MessagesToParticipant")
+
+  @@unique([chatId, userId])
+  @@unique([chatId, expertId])
+}
+
+model Message {
+  id                  Int      @id @default(autoincrement())
+  chatId              Int
+  senderParticipantId Int
+  receiverParticipantId Int
+  content             String
+  createdAt           DateTime @default(now())
+
+  chat   Chat @relation(fields: [chatId], references: [id])
+  sender ChatParticipant @relation("MessagesFromParticipant", fields: [senderParticipantId], references: [id])
+  receiver ChatParticipant  @relation("MessagesToParticipant", fields: [receiverParticipantId], references: [id])
+
+}
+
+model Speciality {
+  id Int @id @default(autoincrement())
+  name String @unique
+  active Boolean @default(true)
+
+  experts Expert[]
 }

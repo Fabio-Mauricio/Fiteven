@@ -1,4 +1,5 @@
 "use client"
+import Link from "next/link"
 import { useState } from "react"
 
 export default function SidebarMenu() {
@@ -71,43 +72,27 @@ export default function SidebarMenu() {
           </svg>
         </button>
         <div className="h-full px-3 py-4 overflow-y-auto">
+          
           <ul className="space-y-2 font-medium">
             <li>
-              <a
-                href="#"
-                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white 
-                           hover:bg-gray-100 dark:hover:bg-gray-700 group"
-              >
-                <span className="ms-3">Dashboard</span>
-              </a>
+            <Link className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white 
+                           hover:bg-gray-100 dark:hover:bg-gray-700 group" href={'/'} >
+            
+                <span className="ms-3">Início</span>
+       
+              </Link>
             </li>
              <li>
-              <a
-                href="#"
-                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white 
-                           hover:bg-gray-100 dark:hover:bg-gray-700 group"
-              >
+              <Link  className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white 
+                           hover:bg-gray-100 dark:hover:bg-gray-700 group" href={'/chat'}>    
                 <span className="ms-3">Chat</span>
-              </a>
-            </li>
-
-            <li>
-              <a
-                href="#"
-                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white 
-                           hover:bg-gray-100 dark:hover:bg-gray-700 group"
-              >
-                <span className="flex-1 ms-3 whitespace-nowrap">Análise de refeição</span>
-              </a>
+              </Link>
             </li>
             <li>
-              <a
-                href="#"
-                className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white 
-                           hover:bg-gray-100 dark:hover:bg-gray-700 group"
-              >
+             <Link className="flex items-center p-2 text-gray-900 rounded-lg dark:text-white 
+                           hover:bg-gray-100 dark:hover:bg-gray-700 group" href={'/seek-experts'}>
                 <span className="flex-1 ms-3 whitespace-nowrap">Buscar especialistas</span>
-              </a>
+              </Link>
             </li>
 
           </ul>

@@ -3,11 +3,12 @@ import React, {useState, useEffect} from "react"
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Input } from "../components/ui/Input";
-import LoginConfirmationModal from "../components/ui/LoginConfirmationModal";
-import { FcGoogle } from "react-icons/fc";
+import ConfirmationModal from "../components/ui/ConfirmationModal";
 import axios from "axios";
 import { useSession, signIn, signOut } from "next-auth/react";
 import { NextResponse } from "next/server";
+import { GiConfirmed } from "react-icons/gi";
+
 
 const Login = () => {
     const router = useRouter()
@@ -34,19 +35,22 @@ const Login = () => {
 
         setErrors(newErrors)
 
-        if (Object.keys(newErrors).length === 0) {
+       try {
+         if (Object.keys(newErrors).length === 0) {
       const response = await axios.post('/api/login/', {
           method: "POST",
     headers: { "Content-Type": "application/json" },
     email: formData.email,
     password: formData.password
       })
-
-      const data = await response
-      console.log('Resposta da API: ', data.data)
+      
       setIsModalOpen(true)
       setFormData({ email: "", password: "" });
     }
+       } catch(error) {
+        newErrors.email = "Credenciais Inválidas!"
+        setErrors(newErrors)
+       }
     }
 
         const handleClose = () => {
@@ -110,19 +114,17 @@ const Login = () => {
 >
   Entrar
 </button>
-<button onClick={() => signIn("google")} className="flex text-4xl cursor-pointer">
-    <FcGoogle className="w-full" />
-</button>
                         <Link className="hover:underline underline-offset-1 text-center mb-3" href={"/login"}>Ainda não possui uma conta? <span className="text-emerald-500">Crie uma conosco</span></Link>
                         </div>
 
                 </form>
             </div>
-            <LoginConfirmationModal
+            <ConfirmationModal
                     isOpen={isModalOpen}
                     onClose={() => handleClose()}
-                    title={"Login"}
-                    message={"Login realizado com sucesso."}
+                    title={"Login realizado com sucesso."}
+                    icon={<GiConfirmed />}
+                    iconColor={'green'}
                   />
              <div>
                 </div>
